@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix Remix Remix Remix Remix Remix Remix TeleDisco",
+  "description": "TeleDisco — Telegram como HD virtual de 1 PB via WebDAV com indexação em nuvem, chunks, lixeira segura e logs sanitizados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
