@@ -1,0 +1,41 @@
+name: Compilar aplicación para Mac Intel
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'arena/fe7bfc95-sistema-integrado'
+    paths:
+      - '.github/workflows/mac.yml'
+      - 'desktop/**'
+      - 'src/**'
+      - 'server.ts'
+      - 'package*.json'
+      - 'vite.config.ts'
+      - 'index.html'
+      - 'public/**'
+
+permissions:
+  contents: read
+
+jobs:
+  mac-intel:
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run dist:mac
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Guardar instalador DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sistema-Integrado-Mac-Intel
+          path: release/*.dmg
+          if-no-files-found: error
+          retention-days: 30
