@@ -6,7 +6,6 @@ import path from 'node:path';
 import express, { NextFunction, Request, Response } from 'express';
 import mammoth from 'mammoth';
 import QRCode from 'qrcode';
-import { createServer as createViteServer } from 'vite';
 import { DEFAULT_HTTP_SLICE_BYTES, validateStreamingVideoSize } from './src/core/chunkedUpload';
 import { registerGroupKaiaRoutes, syncKaiaProjectFoldersToDrive } from './src/core/groupKaiaRoutes';
 import { GroupKaiaStore } from './src/core/groupKaiaStore';
@@ -2134,7 +2133,7 @@ async function createServer() {
     }
 
     if (item.source === 'demo' && item.demoAssetPath) {
-      const fullPath = path.resolve(process.cwd(), item.demoAssetPath);
+      const fullPath = path.resolve(process.env.APP_RESOURCE_DIR || process.cwd(), item.demoAssetPath);
       if (!fs.existsSync(fullPath)) {
         res.status(404).json({ error: 'Arquivo de demonstração não encontrado.' });
         return;
@@ -2444,13 +2443,14 @@ async function createServer() {
   // --- Vite Dev / Static Prod ---
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true, hmr: false },
       appType: 'spa',
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(process.cwd(), 'dist');
+    const distDir = path.resolve(process.env.APP_RESOURCE_DIR || process.cwd(), 'dist');
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
@@ -2461,7 +2461,8 @@ async function createServer() {
 }
 
 createServer().then((app) => {
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`TeleDisco server running on http://0.0.0.0:${PORT}`);
+  const host = process.env.HOST || '0.0.0.0';
+  app.listen(PORT, host, () => {
+    console.log(`TeleDisco server running on http://${host}:${PORT}`);
   });
 });

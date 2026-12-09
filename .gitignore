@@ -8,3 +8,6 @@ coverage/
 !.env.example
 .teledisco-data/
 
+
+release/
+desktop/server.mjs
