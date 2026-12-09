@@ -4,8 +4,8 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import bigInt from 'big-integer';
 import { Api, TelegramClient, sessions } from 'telegram';
-import { CustomFile } from 'telegram/client/uploads';
-import { Logger, LogLevel } from 'telegram/extensions/Logger';
+import { CustomFile } from 'telegram/client/uploads.js';
+import { Logger, LogLevel } from 'telegram/extensions/Logger.js';
 import { computeTelegramChunkPlan, getEffectiveTelegramChunkSize } from './chunkedUpload';
 import { sanitizeError, sanitizeLog } from './logSanitizer';
 import {

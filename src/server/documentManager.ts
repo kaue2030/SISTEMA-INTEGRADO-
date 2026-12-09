@@ -413,7 +413,7 @@ export async function syncGroupKaiaDocumentationToDrive(
 
   // 2. Corporativo y Plan de Empresa
   const businessPlanAsset = path.resolve(
-    process.cwd(),
+    process.env.APP_RESOURCE_DIR || process.cwd(),
     'public',
     'assets',
     'aistudio',
