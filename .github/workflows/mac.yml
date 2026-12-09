@@ -29,7 +29,10 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npm run dist:mac
+      - name: Compilar DMG
+        run: |
+          set -o pipefail
+          npm run dist:mac 2>&1 | tee build.log || { tail -30 build.log | while IFS= read -r line; do echo "::error::$line"; done; exit 1; }
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - name: Guardar instalador DMG
